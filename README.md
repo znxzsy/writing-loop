@@ -21,8 +21,7 @@ runs/first/release-002.md.
 
 Run commands from the repository root. Use a private folder outside the
 checkout for sensitive work. The CLI prints task packets to standard output.
-Send each packet to a human editor or a model you trust. No network requests
-or automatic uploads are made.
+Send each packet to a human editor or a model you trust. This manual path makes no network requests.
 
 | Step | Command | What you save in the working folder |
 | --- | --- | --- |
@@ -59,3 +58,33 @@ newlines and stripped outer whitespace.
 
 Contributions welcome. Include a fictional regression example, expected failure
 and test for each new check. Never commit private writing or credentials.
+
+## Optional two-model editing
+
+Use Python 3.9+, authenticated Codex and Antigravity CLIs on PATH
+(`codex` and `agy`). The opt-in command sends source notes, the brief and
+draft to model providers. The writer also sees the outline when drafting
+and findings when revising. Check data permissions and usage costs first.
+Use trusted inputs. CLI sandbox flags and temporary working directories do
+not guarantee isolation from all tools, credentials or provider retention.
+
+    python3 automate.py examples runs/guide-review --profile guide --max-reviews 3 --allow-model-calls
+
+Choose guide, proposal or essay. Pass --model with an Antigravity model ID
+to select a specific reviewer. Otherwise both CLIs use their defaults.
+The source directory needs brief.json, sources.md and outline.md. Provide
+draft.md to start with review or omit it to have Codex draft first.
+Use a fresh output folder each time. The script does not modify source files.
+
+Each pass launches a fresh Antigravity review. P0/P1 findings trigger a Codex
+revision with a change log, then another review if budget permits.
+The limit counts reviews including the first, with at most one writer call
+per review on average. The default timeout is 300 seconds per CLI call.
+A timeout, malformed JSON, unchanged revision or exhausted budget stops
+the run. Inspect the output folder before retrying. No automatic publishing.
+After human verification, run:
+
+    python3 writing_loop.py release runs/guide-review
+
+Automated tests stub external models. The included demo runs offline.
+Live CLI compatibility depends on local permissions, authentication and versions.
